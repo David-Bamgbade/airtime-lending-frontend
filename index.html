@@ -440,6 +440,200 @@
                 font-size: 1.3rem;
             }
         }
+
+        /* USSD Professional Styling */
+.ussd-container {
+    background: #000000;
+    border-radius: 44px;
+    overflow: hidden;
+    box-shadow: 0 30px 50px -20px rgba(0,0,0,0.5), 0 0 0 8px #1a1a1a;
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.ussd-status-bar {
+    background: #000000;
+    padding: 14px 24px 8px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: monospace;
+}
+
+.ussd-time {
+    font-weight: 600;
+}
+
+.ussd-carrier i, .ussd-battery i {
+    margin: 0 2px;
+}
+
+.ussd-screen {
+    background: #0a0e27;
+    background: linear-gradient(145deg, #0c1035 0%, #080b22 100%);
+    padding: 28px 24px 32px;
+    min-height: 520px;
+}
+
+.ussd-code-dialed {
+    background: rgba(59,130,246,0.15);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #60a5fa;
+    margin-bottom: 24px;
+    font-family: monospace;
+}
+
+.ussd-code-dialed i {
+    margin-right: 6px;
+}
+
+.ussd-menu {
+    color: #e2e8f0;
+    font-size: 1rem;
+    line-height: 1.9;
+    margin-bottom: 28px;
+    white-space: pre-wrap;
+    font-family: monospace;
+    background: rgba(0,0,0,0.3);
+    padding: 16px;
+    border-radius: 20px;
+    border-left: 3px solid #3b82f6;
+}
+
+.ussd-phone-input {
+    background: #1e1b4b;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #334155;
+}
+
+.ussd-phone-input i {
+    color: #8b5cf6;
+    font-size: 1.1rem;
+}
+
+.ussd-phone-input input {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 0.9rem;
+    width: 100%;
+    font-family: monospace;
+}
+
+.ussd-phone-input input:focus {
+    outline: none;
+}
+
+.ussd-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #1e1b4b;
+    border-radius: 60px;
+    padding: 6px 6px 6px 18px;
+    border: 1px solid #334155;
+    margin-bottom: 16px;
+}
+
+.ussd-cursor {
+    color: #10b981;
+    font-weight: 700;
+    font-size: 1.2rem;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.ussd-input-group input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-family: monospace;
+    padding: 12px 0;
+}
+
+.ussd-input-group input:focus {
+    outline: none;
+}
+
+.ussd-input-group button {
+    background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+    border: none;
+    padding: 10px 24px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ussd-input-group button:hover {
+    transform: scale(0.96);
+    opacity: 0.9;
+}
+
+#ussdResetBtn {
+    width: 100%;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid #334155;
+    padding: 12px;
+    border-radius: 40px;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    margin-top: 8px;
+}
+
+#ussdResetBtn:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.ussd-keypad-hint {
+    background: #0f0f23;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.65rem;
+    color: #475569;
+    border-top: 1px solid #1e1b4b;
+}
+
+.ussd-keypad-hint i {
+    margin-right: 6px;
+}
+
+/* Result inside USSD */
+#ussdResult {
+    margin-top: 20px;
+}
+
+#ussdResult .result-card {
+    padding: 12px;
+    border-radius: 16px;
+    font-size: 0.8rem;
+}
+
     </style>
 </head>
 <body>
@@ -516,37 +710,63 @@
     </div>
 
     <!-- USSD MODE -->
-    <div id="ussdContainer" style="display: none;">
-        <div class="ussd-container">
-            <div class="ussd-status-bar">
-                <span><i class="fas fa-signal"></i> MTN Nigeria</span>
-                <span><i class="fas fa-microphone"></i> *303#</span>
-                <span><i class="fas fa-battery-full"></i> 98%</span>
+  <div id="ussdContainer" style="display: none;">
+    <div class="ussd-container">
+        <!-- Phone Status Bar -->
+        <div class="ussd-status-bar">
+            <div class="ussd-time">09:41</div>
+            <div class="ussd-carrier">
+                <i class="fas fa-signal"></i> MTN Nigeria
+                <i class="fas fa-wifi"></i>
             </div>
-            <div class="ussd-screen">
-                <div class="ussd-code">USSD Code Running . . .</div>
-                <div class="ussd-menu" id="ussdMenuText">Welcome to QuickLoan<br><br>1. Borrow Airtime<br>2. Borrow Data<br>3. Check Balance<br><br>0. Exit</div>
-                <div class="form-group">
-                    <input type="tel" class="form-control" id="ussdPhone" placeholder="Your phone number" value="08031234567" style="background:#1e293b; border-color:#334155; color:white;">
-                </div>
-                <div class="ussd-input-group">
-                    <input type="text" id="ussdInput" placeholder="Option" autocomplete="off" style="background:#1e293b; color:white;">
-                    <button id="ussdSendBtn">SEND</button>
-                </div>
-                <button id="ussdResetBtn" style="width:100%; margin-top:16px; background:none; border:1px solid #334155; padding:12px; border-radius:12px; color:#94a3b8; cursor:pointer;">
-                    <i class="fas fa-sync-alt"></i> Reset Session
-                </button>
-                <div id="ussdResult" style="margin-top:20px;"></div>
-            </div>
-            <div class="ussd-footer">
-                <i class="fas fa-lock"></i> Secured by QuickLoan AI
+            <div class="ussd-battery">
+                <i class="fas fa-battery-full"></i> 98%
             </div>
         </div>
+        
+        <!-- Main USSD Screen -->
+        <div class="ussd-screen">
+            <div class="ussd-code-dialed">
+                <i class="fas fa-phone-alt"></i> *303#
+            </div>
+            
+            <div class="ussd-menu" id="ussdMenuText">
+                Welcome to QuickLoan<br><br>
+                1. Borrow Airtime<br>
+                2. Borrow Data<br>
+                3. Check Balance<br><br>
+                0. Exit
+            </div>
+            
+            <div class="ussd-phone-input">
+                <i class="fas fa-sim-card"></i>
+                <input type="tel" id="ussdPhone" value="08031234567">
+            </div>
+            
+            <div class="ussd-input-group">
+                <span class="ussd-cursor">></span>
+                <input type="text" id="ussdInput" placeholder="Enter option" autocomplete="off">
+                <button id="ussdSendBtn">
+                    <i class="fas fa-paper-plane"></i> SEND
+                </button>
+            </div>
+            
+            <button id="ussdResetBtn">
+                <i class="fas fa-undo-alt"></i> New Session
+            </button>
+            
+            <div id="ussdResult"></div>
+        </div>
+        
+        <!-- Keypad Hint -->
+        <div class="ussd-keypad-hint">
+            <i class="fas fa-keyboard"></i> Type and press SEND
+        </div>
     </div>
+</div>
 
-    <div class="footer">
-        <i class="fas fa-chart-simple"></i> Real-time credit scoring • Fraud detection active
-    </div>
+<div class="footer">
+    <i class="fas fa-shield-alt"></i> SSL Secured • Instant Credit Scoring • 24/7
 </div>
 
 <script>
