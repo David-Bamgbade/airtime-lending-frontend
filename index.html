@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>QuickLoan | Instant Airtime & Data Credit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --primary-dark: #020617;
+            --accent: #3b82f6;
+            --accent-glow: #2563eb;
+            --success: #10b981;
+            --success-dark: #059669;
+            --danger: #ef4444;
+            --danger-dark: #dc2626;
+            --surface: #ffffff;
+            --surface-muted: #f8fafc;
+            --border: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Grid background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 20px 16px 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--surface);
+            padding: 8px 20px;
+            border-radius: 100px;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 20px;
+            border: 1px solid rgba(59,130,246,0.1);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-glow));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+        }
+
+        .badge {
+            background: var(--surface-muted);
+            padding: 4px 10px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+        }
+
+        .subhead {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Toggle Switch - Professional */
+        .mode-switch {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .mode-option {
+            flex: 1;
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+        }
+
+        .mode-option i {
+            margin-right: 8px;
+            font-size: 0.9rem;
+        }
+
+        .mode-option.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(0px);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .form-label i {
+            width: 18px;
+            color: var(--accent);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            background: var(--surface);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+        }
+
+        .row {
+            display: flex;
+            gap: 16px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        /* Amount input special */
+        .amount-input {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        /* Slider styling */
+        .slider-value {
+            display: inline-block;
+            background: var(--surface-muted);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            margin-top: 8px;
+            -webkit-appearance: none;
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Button primary */
+        .btn-primary {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        /* Result cards */
+        .result-card {
+            margin-top: 24px;
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-success {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border-left: 4px solid var(--success);
+        }
+
+        .result-error {
+            background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+            border-left: 4px solid var(--danger);
+        }
+
+        .result-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .result-amount {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin: 8px 0;
+        }
+
+        .result-detail {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.85rem;
+        }
+
+        /* USSD Professional */
+        .ussd-container {
+            background: var(--primary);
+            border-radius: var(--radius-xl);
+            padding: 0;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .ussd-status-bar {
+            background: #1e293b;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border-bottom: 1px solid #334155;
+        }
+
+        .ussd-screen {
+            background: #0f172a;
+            padding: 28px 24px;
+            min-height: 380px;
+        }
+
+        .ussd-code {
+            font-family: 'Courier New', monospace;
+            color: #38bdf8;
+            font-size: 0.8rem;
+            margin-bottom: 24px;
+            letter-spacing: 1px;
+        }
+
+        .ussd-menu {
+            color: #e2e8f0;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 32px;
+            white-space: pre-wrap;
+        }
+
+        .ussd-input-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .ussd-input-group input {
+            flex: 1;
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            font-family: monospace;
+            font-size: 1.1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .ussd-input-group button {
+            background: var(--accent);
+            border: none;
+            padding: 0 24px;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .ussd-footer {
+            background: #1e293b;
+            padding: 16px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #64748b;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px;
+            }
+            .card {
+                padding: 20px;
+            }
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .result-amount {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <div class="header">
+        <div class="logo-badge">
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div>
+            <span class="logo-text">QuickLoan</span>
+            <span class="badge">Beta</span>
+        </div>
+        <h1>Instant Credit</h1>
+        <div class="subhead">Airtime & Data Lending • Powered by AI</div>
+    </div>
+
+    <!-- Mode Toggle -->
+    <div class="mode-switch">
+        <button class="mode-option active" id="webModeBtn">
+            <i class="fas fa-desktop"></i> Web Form
+        </button>
+        <button class="mode-option" id="ussdModeBtn">
+            <i class="fas fa-phone-alt"></i> USSD *303#
+        </button>
+    </div>
+
+    <!-- WEB MODE -->
+    <div id="webContainer">
+        <div class="card">
+            <div class="form-group">
+                <div class="form-label"><i class="fas fa-sim-card"></i> Mobile Number</div>
+                <input type="tel" class="form-control" id="msisdn" value="08031234567" placeholder="080XXXXXXXX">
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <div class="form-label"><i class="fas fa-money-bill-wave"></i> Amount (₦)</div>
+                    <input type="number" class="form-control amount-input" id="amount" value="500" step="100" min="50" max="5000">
+                </div>
+                <div class="form-group">
+                    <div class="form-label"><i class="fas fa-chart-line"></i> Recharges (30d)</div>
+                    <input type="range" id="rechargeFreq" min="0" max="30" value="25">
+                    <span id="rechargeVal" style="font-size:0.75rem; color:var(--text-muted);">25 times</span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <div class="form-label"><i class="fas fa-calendar-alt"></i> SIM Age (days)</div>
+                    <input type="range" id="simAge" min="0" max="730" value="400">
+                    <span id="simAgeVal" style="font-size:0.75rem; color:var(--text-muted);">400 days</span>
+                </div>
+                <div class="form-group">
+                    <div class="form-label"><i class="fas fa-coins"></i> Avg. Recharge</div>
+                    <input type="number" class="form-control" id="avgRecharge" value="2000" step="100">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="form-label"><i class="fas fa-exclamation-triangle"></i> Credit History</div>
+                <select class="form-control" id="defaults">
+                    <option value="0">✅ Clean record</option>
+                    <option value="1">⚠️ 1 default</option>
+                    <option value="2">❌ Multiple defaults</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" id="checkEligibility">
+                <i class="fas fa-shield-alt"></i> Check Eligibility
+            </button>
+
+            <div id="webResult"></div>
+        </div>
+    </div>
+
+    <!-- USSD MODE -->
+    <div id="ussdContainer" style="display: none;">
+        <div class="ussd-container">
+            <div class="ussd-status-bar">
+                <span><i class="fas fa-signal"></i> MTN Nigeria</span>
+                <span><i class="fas fa-microphone"></i> *303#</span>
+                <span><i class="fas fa-battery-full"></i> 98%</span>
+            </div>
+            <div class="ussd-screen">
+                <div class="ussd-code">USSD Code Running . . .</div>
+                <div class="ussd-menu" id="ussdMenuText">Welcome to QuickLoan<br><br>1. Borrow Airtime<br>2. Borrow Data<br>3. Check Balance<br><br>0. Exit</div>
+                <div class="form-group">
+                    <input type="tel" class="form-control" id="ussdPhone" placeholder="Your phone number" value="08031234567" style="background:#1e293b; border-color:#334155; color:white;">
+                </div>
+                <div class="ussd-input-group">
+                    <input type="text" id="ussdInput" placeholder="Option" autocomplete="off" style="background:#1e293b; color:white;">
+                    <button id="ussdSendBtn">SEND</button>
+                </div>
+                <button id="ussdResetBtn" style="width:100%; margin-top:16px; background:none; border:1px solid #334155; padding:12px; border-radius:12px; color:#94a3b8; cursor:pointer;">
+                    <i class="fas fa-sync-alt"></i> Reset Session
+                </button>
+                <div id="ussdResult" style="margin-top:20px;"></div>
+            </div>
+            <div class="ussd-footer">
+                <i class="fas fa-lock"></i> Secured by QuickLoan AI
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <i class="fas fa-chart-simple"></i> Real-time credit scoring • Fraud detection active
+    </div>
+</div>
+
+<script>
+    // API Configuration
+    const API_URL = "https://airtime-lending.onrender.com";
+    
+    // DOM Elements
+    const webContainer = document.getElementById('webContainer');
+    const ussdContainer = document.getElementById('ussdContainer');
+    const webModeBtn = document.getElementById('webModeBtn');
+    const ussdModeBtn = document.getElementById('ussdModeBtn');
+    const checkBtn = document.getElementById('checkEligibility');
+    const webResultDiv = document.getElementById('webResult');
+
+    // Sliders display
+    const rechargeSlider = document.getElementById('rechargeFreq');
+    const rechargeVal = document.getElementById('rechargeVal');
+    const simAgeSlider = document.getElementById('simAge');
+    const simAgeVal = document.getElementById('simAgeVal');
+    
+    rechargeSlider.oninput = () => rechargeVal.innerText = rechargeSlider.value + ' times';
+    simAgeSlider.oninput = () => simAgeVal.innerText = simAgeSlider.value + ' days';
+
+    // Mode switching
+    webModeBtn.onclick = () => {
+        webContainer.style.display = 'block';
+        ussdContainer.style.display = 'none';
+        webModeBtn.classList.add('active');
+        ussdModeBtn.classList.remove('active');
+    };
+    ussdModeBtn.onclick = () => {
+        webContainer.style.display = 'none';
+        ussdContainer.style.display = 'block';
+        webModeBtn.classList.remove('active');
+        ussdModeBtn.classList.add('active');
+    };
+
+    // API call function
+    async function callAPI(msisdn, amount, rechargeFreq, simAge, avgRecharge, defaults) {
+        const response = await fetch(`${API_URL}/request_loan`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                msisdn: msisdn,
+                requested_amount: amount,
+                recharge_freq: rechargeFreq,
+                sim_age_days: simAge,
+                avg_recharge: avgRecharge,
+                defaults: defaults
+            })
+        });
+        return await response.json();
+    }
+
+    // Web check
+    checkBtn.onclick = async () => {
+        const msisdn = document.getElementById('msisdn').value.trim();
+        const amount = parseInt(document.getElementById('amount').value);
+        const rechargeFreq = parseInt(rechargeSlider.value);
+        const simAge = parseInt(simAgeSlider.value);
+        const avgRecharge = parseInt(document.getElementById('avgRecharge').value);
+        const defaults = parseInt(document.getElementById('defaults').value);
+        
+        webResultDiv.innerHTML = `<div class="result-card" style="background:#f1f5f9; text-align:center;"><i class="fas fa-spinner fa-pulse"></i> Processing credit check...</div>`;
+        
+        try {
+            const res = await callAPI(msisdn, amount, rechargeFreq, simAge, avgRecharge, defaults);
+            if (res.status === 'approved') {
+                webResultDiv.innerHTML = `
+                    <div class="result-card result-success">
+                        <div class="result-title"><i class="fas fa-check-circle"></i> Approved</div>
+                        <div class="result-amount">₦${res.loan_amount.toLocaleString()}</div>
+                        <div>Credit score: <strong>${res.credit_score}/100</strong></div>
+                        <div class="result-detail">
+                            <span><i class="fas fa-clock"></i> Repayment: 7 days</span>
+                            <span><i class="fas fa-chart-line"></i> Risk: ${res.risk_level || 'Medium'}</span>
+                        </div>
+                    </div>`;
+            } else {
+                webResultDiv.innerHTML = `
+                    <div class="result-card result-error">
+                        <div class="result-title"><i class="fas fa-times-circle"></i> Not Approved</div>
+                        <div>${res.reason || 'Credit limit exceeded'}</div>
+                        <div class="result-detail">
+                            <span><i class="fas fa-chart-simple"></i> Try smaller amount</span>
+                        </div>
+                    </div>`;
+            }
+        } catch (err) {
+            webResultDiv.innerHTML = `<div class="result-card result-error">⚠️ API connection error. Please try again.</div>`;
+        }
+    };
+
+    // USSD Logic
+    let ussdStep = 0;
+    let ussdPhone = '08031234567';
+    const ussdPhoneInput = document.getElementById('ussdPhone');
+    const ussdMenuText = document.getElementById('ussdMenuText');
+    const ussdInput = document.getElementById('ussdInput');
+    const ussdSendBtn = document.getElementById('ussdSendBtn');
+    const ussdResetBtn = document.getElementById('ussdResetBtn');
+    const ussdResultDiv = document.getElementById('ussdResult');
+
+    ussdPhoneInput.oninput = (e) => { ussdPhone = e.target.value; };
+
+    function renderUssdMenu() {
+        if (ussdStep === 0) {
+            ussdMenuText.innerHTML = `Welcome to QuickLoan<br><br>1. Borrow Airtime<br>2. Borrow Data<br>3. Check Balance<br><br>0. Exit`;
+        } else if (ussdStep === 1) {
+            ussdMenuText.innerHTML = `Borrow Airtime<br><br>Enter amount (₦50 - ₦5000):<br><br>0. Back`;
+        } else if (ussdStep === 2) {
+            ussdMenuText.innerHTML = `Borrow Data<br><br>1. 100MB - ₦50<br>2. 500MB - ₦200<br>3. 1GB - ₦500<br>4. 2GB - ₦1000<br>5. 5GB - ₦2500<br><br>0. Back`;
+        }
+        ussdInput.value = '';
+    }
+
+    ussdSendBtn.onclick = async () => {
+        const input = ussdInput.value.trim();
+        if (ussdStep === 0) {
+            if (input === '1') { ussdStep = 1; renderUssdMenu(); }
+            else if (input === '2') { ussdStep = 2; renderUssdMenu(); }
+            else if (input === '3') {
+                ussdResultDiv.innerHTML = `<div class="result-card" style="background:#1e293b; color:#e2e8f0;"><i class="fas fa-wallet"></i> Outstanding balance: ₦0</div>`;
+                setTimeout(() => ussdResultDiv.innerHTML = '', 2000);
+            } else if (input === '0') {
+                ussdResultDiv.innerHTML = `<div class="result-card" style="background:#1e293b; color:#10b981;">Thank you for using QuickLoan</div>`;
+                setTimeout(() => ussdResultDiv.innerHTML = '', 1500);
+            } else {
+                ussdResultDiv.innerHTML = `<div class="result-card result-error">Invalid option</div>`;
+                setTimeout(() => ussdResultDiv.innerHTML = '', 1000);
+            }
+        } 
+        else if (ussdStep === 1) {
+            if (input === '0') { ussdStep = 0; renderUssdMenu(); return; }
+            const amount = parseInt(input);
+            if (amount < 50 || amount > 5000) {
+                ussdResultDiv.innerHTML = `<div class="result-card result-error">Amount must be ₦50-₦5000</div>`;
+                setTimeout(() => ussdResultDiv.innerHTML = '', 1500);
+                return;
+            }
+            ussdResultDiv.innerHTML = `<div class="result-card" style="background:#1e293b;"><i class="fas fa-spinner fa-pulse"></i> Processing...</div>`;
+            const res = await callAPI(ussdPhone, amount, 25, 400, 2000, 0);
+            if (res.status === 'approved') {
+                ussdResultDiv.innerHTML = `<div class="result-card result-success">✅ Approved! ₦${amount} airtime added.<br>Score: ${res.credit_score}</div>`;
+            } else {
+                ussdResultDiv.innerHTML = `<div class="result-card result-error">❌ ${res.reason}</div>`;
+            }
+            ussdStep = 0;
+            renderUssdMenu();
+            setTimeout(() => ussdResultDiv.innerHTML = '', 3000);
+        }
+        else if (ussdStep === 2) {
+            if (input === '0') { ussdStep = 0; renderUssdMenu(); return; }
+            const plans = {'1':50,'2':200,'3':500,'4':1000,'5':2500};
+            const names = {'1':'100MB','2':'500MB','3':'1GB','4':'2GB','5':'5GB'};
+            if (!plans[input]) {
+                ussdResultDiv.innerHTML = `<div class="result-card result-error">Invalid plan</div>`;
+                setTimeout(() => ussdResultDiv.innerHTML = '', 1000);
+                return;
+            }
+            ussdResultDiv.innerHTML = `<div class="result-card" style="background:#1e293b;"><i class="fas fa-spinner fa-pulse"></i> Processing...</div>`;
+            const res = await callAPI(ussdPhone, plans[input], 25, 400, 2000, 0);
+            if (res.status === 'approved') {
+                ussdResultDiv.innerHTML = `<div class="result-card result-success">✅ ${names[input]} data plan activated!<br>Cost: ₦${plans[input]}</div>`;
+            } else {
+                ussdResultDiv.innerHTML = `<div class="result-card result-error">❌ ${res.reason}</div>`;
+            }
+            ussdStep = 0;
+            renderUssdMenu();
+            setTimeout(() => ussdResultDiv.innerHTML = '', 3000);
+        }
+    };
+
+    ussdResetBtn.onclick = () => {
+        ussdStep = 0;
+        renderUssdMenu();
+        ussdResultDiv.innerHTML = '';
+    };
+
+    renderUssdMenu();
+</script>
+</body>
+</html>
